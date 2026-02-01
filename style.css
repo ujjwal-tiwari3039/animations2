@@ -1,0 +1,112 @@
+/* Futuristic Font & Reset */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #020205;
+    color: #00f3ff;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+}
+
+/* Moving Starfield */
+.stars {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+    animation: moveStars 100s linear infinite;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+@keyframes moveStars {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-50%, -50%); }
+}
+
+/* Layout Containers */
+.space-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+/* Top HUD Styling */
+.hud-top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #00f3ff;
+    padding-bottom: 10px;
+    box-shadow: 0 10px 15px -10px #00f3ff;
+}
+
+/* Target Reticle in Center */
+.target-reticle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+}
+
+.ring {
+    position: absolute;
+    border: 2px dashed #00f3ff;
+    border-radius: 50%;
+    inset: 0;
+}
+
+.ring.outer { animation: rotateCW 10s linear infinite; }
+.ring.inner { inset: 40px; border-style: solid; opacity: 0.5; animation: rotateCCW 5s linear infinite; }
+
+@keyframes rotateCW { to { transform: rotate(360deg); } }
+@keyframes rotateCCW { to { transform: rotate(-360deg); } }
+
+/* Glass Panels */
+.panel {
+    position: absolute;
+    top: 25%;
+    width: 200px;
+    background: rgba(0, 20, 40, 0.6);
+    backdrop-filter: blur(5px);
+    border: 1px solid #00f3ff;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+.panel.left { left: 20px; border-radius: 0 20px 20px 0; }
+.panel.right { right: 20px; border-radius: 20px 0 0 20px; }
+
+/* Stat Bars */
+.bar { width: 100%; height: 8px; background: #111; margin-top: 5px; border: 1px solid #00f3ff; }
+.fill { height: 100%; background: #00f3ff; box-shadow: 0 0 10px #00f3ff; }
+
+/* Navigation Buttons */
+.hud-bottom {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    padding: 10px 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background: #00f3ff;
+    color: #000;
+    box-shadow: 0 0 20px #00f3ff;
+}

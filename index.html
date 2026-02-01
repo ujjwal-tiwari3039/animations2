@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space-OS | Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="space-container">
+        <header class="hud-top">
+            <div class="system-status">
+                <span class="label">SYSTEM:</span> <span class="value">STABLE</span>
+            </div>
+            <div class="ship-name">BIXU-EXPLORER V.1</div>
+            <div class="time-clock">23:59:59</div>
+        </header>
+
+        <div class="target-reticle">
+            <div class="ring outer"></div>
+            <div class="ring inner"></div>
+            <div class="crosshair"></div>
+        </div>
+
+        <aside class="panel left">
+            <h3>ENGINE STATS</h3>
+            <div class="stat-row">THRUST: <div class="bar"><div class="fill" style="width: 85%;"></div></div></div>
+            <div class="stat-row">FUEL: <div class="bar"><div class="fill" style="width: 40%;"></div></div></div>
+        </aside>
+
+        <aside class="panel right">
+            <h3>NAV DATA</h3>
+            <p>COORD: 127.0.0.1</p>
+            <p>SECTOR: ARCH-09</p>
+            <p>VELOCITY: 12.4 km/s</p>
+        </aside>
+
+        <footer class="hud-bottom">
+            <button class="nav-btn">MAP</button>
+            <button class="nav-btn active">HUD</button>
+            <button class="nav-btn">COMMS</button>
+        </footer >
+    </div>
+
+</body>
+</html>
